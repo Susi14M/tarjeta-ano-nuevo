@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta de Año Nuevo</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #74b9ff, #a29bfe);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+}
+
+.advertencia, .tarjeta {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: aparecer 1s ease;
+}
+
+.tarjeta {
+    display: none;
+}
+
+.tarjeta img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.mensaje {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #2d3436;
+    min-height: 120px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #6c5ce7;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Animaciones */
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Nieve */
+.nieve {
+    position: absolute;
+    top: -20px;
+    font-size: 18px;
+    animation: caer linear infinite;
+    color: white;
+}
+
+@keyframes caer {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Brillo */
+.brillo {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: brillar 2s infinite;
+}
+
+@keyframes brillar {
+    0%,100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+/* Modal imagen fullscreen */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido {
+    width: 95%;
+    max-width: 600px;
+    border-radius: 15px;
+    animation: aparecer 0.5s ease;
+}
+
+.cerrar {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- ADVERTENCIA -->
+    <div class="advertencia" id="advertencia">
+        <h2>❄️ Advertencia ❄️</h2>
+        <p>
+            Una cartita hecha con mucho amor✨
+        </p>
+        <button onclick="abrirTarjeta()">Abrir 💌</button>
+    </div>
+
+    <!-- TARJETA -->
+    <div class="tarjeta" id="tarjeta">
+        <img src="imagen.jpg" alt="Tarjeta" onclick="abrirImagen()">
+        <div class="mensaje" id="mensaje"></div>
+        <button onclick="alert('Nunca olvides que estoy para ti')">Te amo 💕</button>
+    </div>
+
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const texto = "✨ Bomnito Año Nuevo bello ✨\n\nQue Diosito te cuide siempre :3\nGracias por estar en mi vida 💖";
+
+let index = 0;
+
+function abrirTarjeta() {
+    document.getElementById("advertencia").style.display = "none";
+    document.getElementById("tarjeta").style.display = "block";
+    document.getElementById("musica").play();
+    escribirTexto();
+    nieve();
+    brillo();
+}
+
+function escribirTexto() {
+    if (index < texto.length) {
+        document.getElementById("mensaje").innerHTML += 
+            texto.charAt(index) === "\n" ? "<br>" : texto.charAt(index);
+        index++;
+        setTimeout(escribirTexto, 50);
+    }
+}
+
+function nieve() {
+    setInterval(() => {
+        const copo = document.createElement("div");
+        copo.classList.add("nieve");
+        copo.innerHTML = "❄️";
+        copo.style.left = Math.random() * 100 + "vw";
+        copo.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(copo);
+
+        setTimeout(() => copo.remove(), 7000);
+    }, 300);
+}
+
+function brillo() {
+    setInterval(() => {
+        const estrella = document.createElement("div");
+        estrella.classList.add("brillo");
+        estrella.style.top = Math.random() * 100 + "vh";
+        estrella.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(estrella);
+
+        setTimeout(() => estrella.remove(), 2000);
+    }, 500);
+}
+function abrirImagen() {
+    document.getElementById("modalImagen").style.display = "flex";
+}
+function cerrarImagen() {
+    document.getElementById("modalImagen").style.display = "none";
+}
+</script>
+
+<!-- IMAGEN EN PANTALLA COMPLETA -->
+<div id="modalImagen" class="modal">
+    <span class="cerrar" onclick="cerrarImagen()">✖</span>
+    <img class="modal-contenido" src="imagen.jpg">
+</div>
+
+</body>
+</html>
